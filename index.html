@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE: Salão de beleza (Salão Aurora, dados ficticios) - baseado no design "Saloni"
+  Biblioteca 01-SITES-PRONTOS da Consultoria Freela (Dev em Dobro)
+  TROCAR (pontos de troca rapida):
+  1. Nome: busque "Salão Aurora" (topo, hero, sobre, rodape, title, meta, mensagens do ?text=)
+  2. WhatsApp: busque "5511999990011" (todos os wa.me, o ?text= e o numero do formulario)
+  3. Cor da marca: variavel --cor-marca no :root (roxo #6e2d8e); tom do hero em --rose
+  4. Headline: o h1 do hero
+  5. Servicos e precos: [PLACEHOLDER: R$] na secao de servicos e na tabela de precos
+  6. Equipe: [PLACEHOLDER: nome] e [PLACEHOLDER: foto]
+  7. Horarios e endereco: secao de contato + link do Google Maps
+  8. Depoimentos: [PLACEHOLDER] por depoimentos reais ANTES de publicar
+  9. Fontes: Playfair Display (titulos), Great Vibes (script), Jost (corpo), do Google Fonts
+  10. Formulario: monta a mensagem e abre o WhatsApp, nao envia pra servidor nenhum
+
+  CLIENTE ATUAL: Mademoiselle Stilo & Beleza, Manacapuru/AM. Ver PERSONALIZAR.md.
+-->
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mademoiselle Stilo & Beleza | Salão de beleza e estética em Manacapuru, AM</title>
+  <meta name="description" content="Salão de beleza e estética em Manacapuru, no bairro Correnteza. Cabelo, estética facial e corporal, sobrancelha, unhas e maquiagem com hora marcada. Agende pelo WhatsApp.">
+  <meta name="theme-color" content="#8a6d1a">
+  <meta property="og:title" content="Mademoiselle Stilo & Beleza | Beleza e estilo em Manacapuru, AM">
+  <meta property="og:description" content="Cabelo, estética facial e corporal, sobrancelha, unhas e maquiagem com hora marcada. Agende pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="logo.png">
+  <!-- Ao publicar, descomente e ajuste:
+  <link rel="canonical" href="https://SEU-DOMINIO">
+  <meta property="og:url" content="https://SEU-DOMINIO">
+  -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="logo.png">
+  <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cor-marca:#8a6d1a; --cor-marca-escura:#5f4a12;
+      --rose:#e9d9a8; --rose-claro:#f8f3e4;
+      --escuro:#1a1a1a; --texto:#57534a; --linha:#ece4d0;
+      --maxw:1140px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{overflow-x:hidden}
+    body{background:#fff;color:var(--texto);font-family:Jost,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    h1,h2,h3,.serif{font-family:'Playfair Display',serif;color:var(--escuro);line-height:1.2}
+    .script{font-family:'Great Vibes',cursive;color:var(--cor-marca);font-weight:400}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:0 30px}
+    .btn{display:inline-flex;align-items:center;gap:9px;font-size:.82rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:15px 32px;min-height:48px;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer;border:none}
+    .btn-escuro{background:var(--escuro);color:#fff}
+    .btn-escuro:hover{background:var(--cor-marca);transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(138,109,26,.6)}
+    .btn-roxo{background:var(--cor-marca);color:#fff}
+    .btn-roxo:hover{background:var(--cor-marca-escura);transform:translateY(-2px)}
+    :focus-visible{outline:3px solid var(--cor-marca);outline-offset:3px;border-radius:4px}
+    .eyebrow{font-family:'Great Vibes',cursive;font-size:1.7rem;color:var(--cor-marca);display:block}
+    #sobre,#servicos,#equipe,#contato{scroll-margin-top:76px}
+    .sec-titulo{text-align:center;max-width:620px;margin:0 auto 48px}
+    .sec-titulo h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;margin-top:4px}
+    .sec-titulo p{margin-top:14px}
+
+    /* foto placeholder */
+    .foto{position:relative;background:linear-gradient(135deg,#ece2c6,#d9c58a);display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .foto::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.4),transparent 55%)}
+    .foto span{position:relative;font-size:.74rem;color:#6f5a26;text-align:center;padding:10px;line-height:1.4;letter-spacing:.3px}
+
+    /* header */
+    header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);border-bottom:1px solid var(--linha);backdrop-filter:blur(6px)}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 30px}
+    .logo{display:flex;align-items:center;gap:10px;min-height:44px}
+    .logo-mark{width:clamp(34px,7vw,44px);height:auto;flex:0 0 auto}
+    .logo .script{font-size:clamp(1.15rem,3.4vw,2.1rem);color:var(--escuro);line-height:1;white-space:nowrap}
+    nav.menu{display:flex;align-items:center;gap:20px}
+    .menu-links{display:flex;gap:24px}
+    .menu-links a{font-size:.86rem;font-weight:500;letter-spacing:.4px;color:var(--escuro);min-height:44px;display:inline-flex;align-items:center}
+    .menu-links a:hover{color:var(--cor-marca)}
+    .top .tel{color:var(--cor-marca-escura);font-weight:600;font-size:.95rem}
+    .menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:none;color:var(--escuro);cursor:pointer;padding:0;flex:0 0 auto}
+    .menu-toggle svg{width:24px;height:24px;fill:currentColor}
+    .menu-toggle .ic-fechar{display:none}
+    nav.menu.aberto .menu-toggle .ic-abrir{display:none}
+    nav.menu.aberto .menu-toggle .ic-fechar{display:block}
+    @media(max-width:900px){
+      .top .tel{display:none}
+      .menu-toggle{display:flex}
+      .menu-links{
+        display:flex;flex-direction:column;gap:0;
+        position:absolute;left:0;right:0;top:100%;
+        background:#fff;border-bottom:1px solid var(--linha);
+        box-shadow:0 16px 30px -20px rgba(0,0,0,.25);
+        max-height:0;overflow:hidden;transition:max-height .3s ease;
+      }
+      .menu-links a{width:100%;padding:14px 30px;border-top:1px solid var(--linha)}
+      nav.menu.aberto .menu-links{max-height:280px}
+    }
+    @media(max-width:420px){.logo .script{display:none}}
+
+    /* hero */
+    .hero{position:relative;background:var(--rose);overflow:hidden}
+    .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 40%,rgba(255,255,255,.3),transparent 42%);pointer-events:none}
+    .hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:540px;padding:48px 30px;position:relative;z-index:2}
+    .hero .badge{display:inline-block;background:#fff;color:var(--escuro);font-family:'Great Vibes',cursive;font-size:clamp(1.1rem,4vw,1.5rem);padding:4px 24px;border-radius:22px;margin-bottom:24px}
+    .hero h1{font-size:clamp(2.6rem,6vw,4rem);font-weight:800;letter-spacing:1px;margin-bottom:32px;line-height:1.06}
+    .hero-arte{position:relative;height:460px}
+    .hero-circulo{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(420px,90%);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+    .hero-circulo .foto{position:absolute;inset:0}
+    @media(max-width:820px){
+      .hero .wrap{grid-template-columns:1fr;min-height:auto}
+      .hero-arte{height:320px;order:-1;margin-bottom:20px}
+      .hero-circulo{right:50%;transform:translate(50%,-50%)}
+    }
+
+    /* sobre (3 fotos) */
+    .sobre{padding:88px 0}
+    .sobre .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .sobre h2{font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:700;margin:6px 0 18px}
+    .sobre .assinatura{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--escuro)}
+    .sobre-fotos{position:relative;height:400px}
+    .sobre-fotos .moldura{position:absolute;border:6px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.12)}
+    .sobre-fotos .f1{left:10px;top:0;width:44%;height:38%}
+    .sobre-fotos .f2{left:30%;top:24%;width:52%;height:56%;z-index:2}
+    .sobre-fotos .f3{right:0;top:6%;width:40%;height:52%}
+    .sobre-fotos .foto{position:absolute;inset:0}
+    @media(max-width:820px){.sobre .wrap{grid-template-columns:1fr}.sobre-fotos{height:320px}}
+
+    /* galeria */
+    .galeria{padding:60px 0;background:var(--rose-claro)}
+    .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .gal-grid .foto{aspect-ratio:3/4;border-radius:6px}
+    @media(max-width:860px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+
+    /* servicos */
+    .servicos{padding:88px 0}
+    .serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .serv{border:1px solid var(--linha);border-radius:12px;padding:28px 24px;transition:transform .3s,box-shadow .3s;background:#fff;min-width:0}
+    .serv .ico{width:52px;height:52px;border-radius:50%;background:var(--rose-claro);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+    .serv .ico svg{width:26px;height:26px;fill:var(--cor-marca)}
+    .serv h3{font-size:1.2rem;font-weight:600;margin-bottom:6px}
+    .serv p{font-size:.92rem;margin-bottom:12px}
+    .serv .preco{font-family:'Playfair Display',serif;color:var(--cor-marca);font-weight:600;font-size:1.05rem}
+    .serv:hover{transform:translateY(-5px);box-shadow:0 18px 40px -22px rgba(44,44,58,.35)}
+    @media(max-width:860px){.serv-grid{grid-template-columns:1fr}}
+
+    /* precos (dark) */
+    .precos{padding:88px 0;background:var(--escuro);color:#c9c6d4}
+    .precos .eyebrow{color:var(--rose)}
+    .precos h2{color:#fff}
+    .preco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .preco-card{background:#34343f;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:34px 28px;text-align:center;transition:transform .3s;min-width:0}
+    .preco-card.destaque{background:var(--cor-marca);color:#fff}
+    .preco-card .nome{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;margin-bottom:8px}
+    .preco-card .valor{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--rose);font-weight:700;margin-bottom:16px;overflow-wrap:break-word}
+    .preco-card.destaque .valor{color:#fff}
+    .preco-card ul{list-style:none;display:grid;gap:9px;margin-bottom:24px;font-size:.92rem}
+    .preco-card:hover{transform:translateY(-6px)}
+    @media(max-width:860px){.preco-grid{grid-template-columns:1fr}}
+
+    /* agende (form) */
+    .agende{padding:88px 0;background:var(--rose-claro)}
+    .agende .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .agende h2{font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:700;margin:6px 0 16px}
+    .agende ul{list-style:none;display:grid;gap:12px;margin-top:20px}
+    .agende li{display:flex;gap:10px;align-items:flex-start}
+    .agende li svg{width:20px;height:20px;flex:0 0 auto;margin-top:4px;fill:var(--cor-marca)}
+    .form-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 20px 50px -26px rgba(44,44,58,.4)}
+    .form-card label{display:block;font-size:.82rem;font-weight:500;color:var(--escuro);margin:0 0 6px}
+    .form-card input,.form-card select{width:100%;padding:13px 14px;border:1px solid var(--linha);border-radius:8px;font-family:inherit;font-size:.95rem;color:var(--escuro);margin-bottom:16px;min-height:48px;background:#fff}
+    .form-card input:focus,.form-card select:focus{outline:none;border-color:var(--cor-marca)}
+    .form-card .btn{width:100%;justify-content:center}
+    @media(max-width:820px){.agende .wrap{grid-template-columns:1fr}}
+
+    /* equipe */
+    .equipe{padding:88px 0}
+    .time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .prof{text-align:center;min-width:0}
+    .prof .foto{aspect-ratio:1;border-radius:12px;margin-bottom:14px}
+    .prof b{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--escuro);display:block;overflow-wrap:break-word}
+    .prof span{color:var(--cor-marca);font-size:.88rem}
+    @media(max-width:860px){.time-grid{grid-template-columns:repeat(2,1fr)}}
+
+    /* depoimentos */
+    .depos{padding:80px 0;background:var(--rose-claro)}
+    .depo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .depo{background:#fff;border-radius:12px;padding:28px;box-shadow:0 14px 34px -22px rgba(44,44,58,.3);min-width:0}
+    .depo .aspa{font-family:'Playfair Display',serif;font-size:3rem;color:var(--rose);line-height:.5}
+    .depo p{font-size:.95rem;margin:8px 0 16px}
+    .depo b{font-family:'Playfair Display',serif;color:var(--escuro)}
+    @media(max-width:860px){.depo-grid{grid-template-columns:1fr}}
+
+    /* contato/local */
+    .contato{padding:88px 0}
+    .contato .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+    .contato h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--escuro);margin-bottom:14px}
+    .contato p{margin-bottom:6px}
+    .contato .destaque{color:var(--cor-marca-escura);font-weight:500}
+    @media(max-width:820px){.contato .wrap{grid-template-columns:1fr}}
+
+    /* rodape */
+    footer.rod{background:var(--escuro);color:#a7a4b4;padding:52px 0 28px}
+    .rod-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:34px}
+    .rod-logo-card{display:inline-block;background:#fff;border-radius:14px;padding:10px 14px}
+    .rod-logo{width:min(150px,40vw);height:auto;display:block}
+    .rod-grid h4{font-family:'Playfair Display',serif;color:#fff;font-size:1.05rem;margin-bottom:14px}
+    .rod-grid a,.rod-grid p{display:block;margin-bottom:8px;font-size:.9rem;color:#a7a4b4}
+    .rod-grid a:hover{color:var(--rose)}
+    .rod-fim{border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:20px;text-align:center;font-size:.82rem;color:#7c7989}
+    @media(max-width:820px){.rod-grid{grid-template-columns:1fr}}
+
+    /* whats flutuante */
+    .whats-flut{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -8px rgba(0,0,0,.4);transition:transform .2s}
+    .whats-flut:hover{transform:translateY(-3px)}
+    .whats-flut svg{width:32px;height:32px;fill:#fff}
+
+    /* animacao */
+    html.js .anima{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(0.16,1,0.3,1),transform .6s cubic-bezier(0.16,1,0.3,1);transition-delay:calc(var(--i,0) * 80ms)}
+    html.js .anima.visivel{opacity:1;transform:none}
+    @media (prefers-reduced-motion: reduce){
+      html.js .anima,html.js .anima.visivel{opacity:1 !important;transform:none !important;transition:none !important}
+      .btn,.serv,.preco-card,.prof,.whats-flut,.menu-links{transition:none !important}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#inicio" aria-label="Mademoiselle Stilo & Beleza, início">
+        <img class="logo-mark" src="logo-icone.png" alt="" width="44" height="47">
+        <span class="script">Mademoiselle Stilo & Beleza</span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <div class="menu-links" id="menu-mobile">
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#equipe">Equipe</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <a class="tel" href="https://wa.me/5592991902488?text=Oi!%20Vim%20pelo%20site%20da%20Mademoiselle%20Stilo%20%26%20Beleza.">+55 92 99190-2488</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+          <svg class="ic-abrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+          <svg class="ic-fechar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="badge anima" style="--i:0">Beleza em Manacapuru</span>
+          <h1 class="anima" style="--i:1">Beleza e estilo<br>pertinho de você</h1>
+          <a class="btn btn-escuro anima" style="--i:2" href="https://wa.me/5592991902488?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Mademoiselle%20Stilo%20%26%20Beleza.">Agendar horário</a>
+        </div>
+        <div class="hero-arte anima" style="--i:2">
+          <div class="hero-circulo"><div class="foto"><span>[PLACEHOLDER: foto de destaque do salão ou de um trabalho]</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="sobre" id="sobre">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow anima" style="--i:0">Bem-vindo à</span>
+          <h2 class="anima" style="--i:1">Conheça a Mademoiselle Stilo & Beleza, bem pertinho de você em Manacapuru</h2>
+          <p class="anima" style="--i:2">Na Mademoiselle Stilo & Beleza cuidamos do seu cabelo, da sua pele e do seu estilo com toda a atenção que você merece. Ficamos na Correnteza, em Manacapuru, prontos para você marcar um horário e conhecer de perto o nosso trabalho.</p>
+          <div class="anima" style="--i:3;display:flex;align-items:center;gap:34px;margin-top:26px;flex-wrap:wrap">
+            <a class="btn btn-roxo" href="#servicos">Ver serviços</a>
+            <span class="assinatura">Mademoiselle</span>
+          </div>
+        </div>
+        <div class="sobre-fotos anima" style="--i:1">
+          <div class="moldura f1"><div class="foto"><span>[PLACEHOLDER: foto]</span></div></div>
+          <div class="moldura f2"><div class="foto"><span>[PLACEHOLDER: foto do ambiente]</span></div></div>
+          <div class="moldura f3"><div class="foto"><span>[PLACEHOLDER: foto]</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="galeria">
+      <div class="wrap">
+        <div class="sec-titulo anima" style="--i:0">
+          <span class="eyebrow">Nossos trabalhos</span>
+          <h2>Nossa galeria</h2>
+        </div>
+        <div class="gal-grid">
+          <div class="foto anima" style="--i:0"><span>[PLACEHOLDER: foto de trabalho]</span></div>
+          <div class="foto anima" style="--i:1"><span>[PLACEHOLDER: foto de trabalho]</span></div>
+          <div class="foto anima" style="--i:2"><span>[PLACEHOLDER: foto de trabalho]</span></div>
+          <div class="foto anima" style="--i:3"><span>[PLACEHOLDER: foto de trabalho]</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICOS -->
+    <section class="servicos" id="servicos">
+      <div class="wrap">
+        <div class="sec-titulo anima" style="--i:0">
+          <span class="eyebrow">O que fazemos</span>
+          <h2>Nossos serviços</h2>
+          <p>Do cabelo à pele, cada serviço com hora marcada pra você não esperar.</p>
+        </div>
+        <div class="serv-grid">
+          <article class="serv anima" style="--i:0"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a3 3 0 1 0-1.9 2.8l1.5 1.5-1.5 1.5a3 3 0 1 0 1.4 1.4l7.9-7.9-1.4-1.4zM6 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm0 10a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg></div><h3>Cabelo</h3><p>Corte, escova e coloração com um acabamento que valoriza o seu estilo.</p><span class="preco">A partir de [PLACEHOLDER: R$]</span></article>
+          <article class="serv anima" style="--i:1"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7 8 5 11 5 14a7 7 0 0 0 14 0c0-3-2-6-7-12z"/></svg></div><h3>Estética facial</h3><p>Limpeza de pele e cuidados faciais para uma pele com mais viço.</p><span class="preco">A partir de [PLACEHOLDER: R$]</span></article>
+          <article class="serv anima" style="--i:2"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 9.2 8.6 2 9.2l5.5 4.7L5.8 21 12 17.3 18.2 21l-1.7-7.1L22 9.2l-7.2-.6z"/></svg></div><h3>Estética corporal</h3><p>Tratamentos corporais pensados para o seu bem-estar e autoestima.</p><span class="preco">A partir de [PLACEHOLDER: R$]</span></article>
+          <article class="serv anima" style="--i:0"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7z"/></svg></div><h3>Sobrancelha e design</h3><p>Design de sobrancelha na medida certa para realçar o seu olhar.</p><span class="preco">A partir de [PLACEHOLDER: R$]</span></article>
+          <article class="serv anima" style="--i:1"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5c0 2 1 3 2 4l-1 11h8l-1-11c1-1 2-2 2-4a5 5 0 0 0-5-5z"/></svg></div><h3>Manicure e pedicure</h3><p>Unhas sempre em dia, com capricho do início ao fim.</p><span class="preco">A partir de [PLACEHOLDER: R$]</span></article>
+          <article class="serv anima" style="--i:2"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h16v2H4zm2 4h12v2H6zM12 3l4 6H8z"/></svg></div><h3>Maquiagem</h3><p>Maquiagem para o dia a dia ou para ocasiões especiais. Agende com antecedência.</p><span class="preco">A partir de [PLACEHOLDER: R$]</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECOS (dark) -->
+    <section class="precos">
+      <div class="wrap">
+        <div class="sec-titulo anima" style="--i:0">
+          <span class="eyebrow">Pacotes</span>
+          <h2>Nossos pacotes</h2>
+        </div>
+        <div class="preco-grid">
+          <div class="preco-card anima" style="--i:0">
+            <div class="nome">Essencial</div>
+            <div class="valor">[PLACEHOLDER: R$]</div>
+            <ul><li>Corte + finalização</li><li>Lavagem e hidratação</li><li>Hora marcada</li></ul>
+            <a class="btn btn-roxo" href="https://wa.me/5592991902488?text=Oi!%20Quero%20o%20pacote%20Essencial%20da%20Mademoiselle%20Stilo%20%26%20Beleza.">Agendar</a>
+          </div>
+          <div class="preco-card destaque anima" style="--i:1">
+            <div class="nome">Completo</div>
+            <div class="valor">[PLACEHOLDER: R$]</div>
+            <ul><li>Cabelo + estética facial</li><li>Design de sobrancelha</li><li>Escova e finalização</li></ul>
+            <a class="btn btn-escuro" href="https://wa.me/5592991902488?text=Oi!%20Quero%20o%20pacote%20Completo%20da%20Mademoiselle%20Stilo%20%26%20Beleza.">Agendar</a>
+          </div>
+          <div class="preco-card anima" style="--i:2">
+            <div class="nome">Premium</div>
+            <div class="valor">[PLACEHOLDER: R$]</div>
+            <ul><li>Dia de beleza completo</li><li>Estética facial e corporal</li><li>Unhas e maquiagem</li></ul>
+            <a class="btn btn-roxo" href="https://wa.me/5592991902488?text=Oi!%20Quero%20o%20pacote%20Premium%20da%20Mademoiselle%20Stilo%20%26%20Beleza.">Agendar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDE (form -> whatsapp) -->
+    <section class="agende">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow anima" style="--i:0">Marque o seu</span>
+          <h2 class="anima" style="--i:1">Agende em um minuto pelo WhatsApp</h2>
+          <p class="anima" style="--i:2">Preencha o que você quer fazer e o melhor horário. A gente já abre a conversa no WhatsApp com tudo preenchido, é só enviar.</p>
+          <ul>
+            <li class="anima" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Sem espera e sem ligação</li>
+            <li class="anima" style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg> Confirmação direto com a equipe</li>
+          </ul>
+        </div>
+        <form class="form-card anima" style="--i:2" id="form-agenda" novalidate>
+          <label for="fa-nome">Seu nome</label>
+          <input id="fa-nome" name="nome" type="text" required placeholder="Como podemos te chamar">
+          <label for="fa-serv">Serviço</label>
+          <select id="fa-serv" name="servico" required>
+            <option value="">Escolha o serviço</option>
+            <option>Cabelo</option>
+            <option>Estética facial</option>
+            <option>Estética corporal</option>
+            <option>Sobrancelha e design</option>
+            <option>Manicure e pedicure</option>
+            <option>Maquiagem</option>
+          </select>
+          <label for="fa-hora">Melhor período</label>
+          <select id="fa-hora" name="periodo" required>
+            <option value="">Quando fica melhor</option>
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Fim de tarde</option>
+          </select>
+          <button class="btn btn-roxo" type="submit">Agendar pelo WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- EQUIPE -->
+    <section class="equipe" id="equipe">
+      <div class="wrap">
+        <div class="sec-titulo anima" style="--i:0">
+          <span class="eyebrow">Profissionais</span>
+          <h2>Nossa equipe</h2>
+          <p>Quem cuida de você, com carinho e técnica.</p>
+        </div>
+        <div class="time-grid">
+          <article class="prof anima" style="--i:0"><div class="foto"><span>[PLACEHOLDER: foto]</span></div><b>[PLACEHOLDER: nome]</b><span>Cabeleireira</span></article>
+          <article class="prof anima" style="--i:1"><div class="foto"><span>[PLACEHOLDER: foto]</span></div><b>[PLACEHOLDER: nome]</b><span>Esteticista</span></article>
+          <article class="prof anima" style="--i:2"><div class="foto"><span>[PLACEHOLDER: foto]</span></div><b>[PLACEHOLDER: nome]</b><span>Manicure</span></article>
+          <article class="prof anima" style="--i:3"><div class="foto"><span>[PLACEHOLDER: foto]</span></div><b>[PLACEHOLDER: nome]</b><span>Maquiadora</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="depos">
+      <div class="wrap">
+        <div class="sec-titulo anima" style="--i:0">
+          <span class="eyebrow">Quem já veio</span>
+          <h2>Depoimentos</h2>
+        </div>
+        <div class="depo-grid">
+          <div class="depo anima" style="--i:0"><div class="aspa" aria-hidden="true">&#8220;</div><p>[PLACEHOLDER: pedir depoimento real ao cliente]</p><b>[PLACEHOLDER: nome da cliente]</b></div>
+          <div class="depo anima" style="--i:1"><div class="aspa" aria-hidden="true">&#8220;</div><p>[PLACEHOLDER: pedir depoimento real ao cliente]</p><b>[PLACEHOLDER: nome da cliente]</b></div>
+          <div class="depo anima" style="--i:2"><div class="aspa" aria-hidden="true">&#8220;</div><p>[PLACEHOLDER: pedir depoimento real ao cliente]</p><b>[PLACEHOLDER: nome da cliente]</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contato" id="contato">
+      <div class="wrap">
+        <div class="anima" style="--i:0">
+          <span class="eyebrow">Onde estamos</span>
+          <h2 class="serif" style="font-size:1.9rem;font-weight:700;margin:6px 0 20px">Venha nos visitar</h2>
+          <h3>Endereço</h3>
+          <p>Travessa Miriti, 860, Correnteza, Manacapuru, AM</p>
+          <p style="margin-bottom:20px"><a class="destaque" href="https://www.google.com/maps/search/?api=1&query=Travessa+Miriti%2C+860%2C+Correnteza%2C+Manacapuru%2C+AM" target="_blank" rel="noopener">Ver no Google Maps</a></p>
+          <h3>Horário</h3>
+          <p>Segunda a domingo</p>
+          <p>8h às 12h e 14h às 21h</p>
+        </div>
+        <div class="anima" style="--i:1">
+          <h3>Fale com a gente</h3>
+          <p style="margin-bottom:20px">Chame no WhatsApp pra agendar, tirar dúvida ou ver disponibilidade. A gente responde rapidinho.</p>
+          <a class="btn btn-escuro" href="https://wa.me/5592991902488?text=Oi!%20Vim%20pelo%20site%20da%20Mademoiselle%20Stilo%20%26%20Beleza%20e%20quero%20agendar%20um%20hor%C3%A1rio.">Chamar no WhatsApp</a>
+          <p style="margin-top:20px"><strong style="color:var(--escuro)">Instagram:</strong> <a class="destaque" href="https://www.instagram.com/mademoiselle_s_b" target="_blank" rel="noopener">@mademoiselle_s_b</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rod">
+    <div class="wrap">
+      <div class="rod-grid">
+        <div>
+          <span class="rod-logo-card"><img class="rod-logo" src="logo-transparente.png" alt="Mademoiselle Stilo & Beleza" width="170" height="170"></span>
+          <p style="margin-top:16px;max-width:320px">Cabelo, estética facial e corporal, sobrancelha, unhas e maquiagem em Manacapuru. Beleza e estilo com cuidado, bem pertinho de você.</p>
+        </div>
+        <div>
+          <h4>Navegar</h4>
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#equipe">Equipe</a>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <a href="https://wa.me/5592991902488?text=Oi!%20Vim%20pelo%20site%20da%20Mademoiselle%20Stilo%20%26%20Beleza.">WhatsApp: +55 92 99190-2488</a>
+          <a href="https://www.instagram.com/mademoiselle_s_b" target="_blank" rel="noopener">Instagram: @mademoiselle_s_b</a>
+          <p>Travessa Miriti, 860, Correnteza, Manacapuru, AM</p>
+        </div>
+      </div>
+      <div class="rod-fim">Mademoiselle Stilo & Beleza. CNPJ [PLACEHOLDER: CNPJ]. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <a class="whats-flut" href="https://wa.me/5592991902488?text=Oi!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio%20na%20Mademoiselle%20Stilo%20%26%20Beleza." aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2.1c1.8 1 3.8 1.5 5.9 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.7c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.4 1.2 1.2-4.3-.3-.4a10 10 0 0 1-1.6-5.5C5.2 9.6 10 5 16 5s10.8 4.6 10.8 10.5S22 25.7 16 25.7zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2s-.8 1-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.1 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <script>
+    (function(){
+      var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var alvos=document.querySelectorAll('.anima');
+      if(reduz||!('IntersectionObserver' in window)){for(var i=0;i<alvos.length;i++)alvos[i].classList.add('visivel');}
+      else{
+        var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');obs.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -7% 0px'});
+        for(var i=0;i<alvos.length;i++)obs.observe(alvos[i]);
+      }
+      var menuBtn=document.getElementById('menu-toggle');
+      var menu=document.querySelector('nav.menu');
+      if(menuBtn&&menu){
+        var fecharMenu=function(){menu.classList.remove('aberto');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Abrir menu');};
+        menuBtn.addEventListener('click',function(){
+          var aberto=menu.classList.toggle('aberto');
+          menuBtn.setAttribute('aria-expanded',aberto?'true':'false');
+          menuBtn.setAttribute('aria-label',aberto?'Fechar menu':'Abrir menu');
+        });
+        var links=menu.querySelectorAll('.menu-links a');
+        for(var i=0;i<links.length;i++)links[i].addEventListener('click',fecharMenu);
+        document.addEventListener('keydown',function(ev){if(ev.key==='Escape')fecharMenu();});
+      }
+      var ancoras=document.querySelectorAll('a[href^="#"]');
+      for(var j=0;j<ancoras.length;j++){
+        ancoras[j].addEventListener('click',function(ev){
+          var id=this.getAttribute('href').slice(1);
+          if(!id)return;
+          if(id==='inicio'){
+            ev.preventDefault();
+            window.scrollTo({top:0,behavior:reduz?'auto':'smooth'});
+            if(history.pushState)history.pushState(null,'','#inicio');
+            return;
+          }
+          var alvo=document.getElementById(id);
+          if(!alvo)return;
+          ev.preventDefault();
+          alvo.scrollIntoView({behavior:reduz?'auto':'smooth',block:'start'});
+          if(history.pushState)history.pushState(null,'','#'+id);
+        });
+      }
+      var f=document.getElementById('form-agenda');
+      if(f){f.addEventListener('submit',function(ev){
+        ev.preventDefault();
+        if(!f.checkValidity()){f.reportValidity();return;}
+        var nome=document.getElementById('fa-nome').value;
+        var serv=document.getElementById('fa-serv').value;
+        var per=document.getElementById('fa-hora').value;
+        var msg='Oi! Sou '+nome+' e quero agendar '+serv+' na Mademoiselle Stilo & Beleza. Melhor período: '+per+'.';
+        window.open('https://wa.me/5592991902488?text='+encodeURIComponent(msg),'_blank','noopener');
+      });}
+    })();
+  </script>
+</body>
+</html>
